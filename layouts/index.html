@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root { --primary-color: #0A2463; --secondary-color: #FFFFFF; --accent-color: #F8F32B; --text-color: #333; --light-gray: #f4f7fc; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; color: var(--text-color); line-height: 1.6; font-size: 16px; background-color: var(--secondary-color); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        .container { max-width: 1100px; margin: auto; padding: 0 2rem; }
+        section { padding: 5rem 0; }
+        h1, h2, h3 { font-weight: 600; color: var(--primary-color); }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+        h3 { font-size: 1.25rem; }
+        .btn { display: inline-block; padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .btn-primary { background-color: var(--accent-color); color: var(--primary-color); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .btn-secondary { background-color: transparent; color: var(--secondary-color); border: 2px solid var(--accent-color); }
+        .btn-secondary:hover { background-color: var(--accent-color); color: var(--primary-color); }
+        
+        /* CORRECTION POUR GOOGLE SITES : Suppression de min-height, utilisation de padding */
+        #hero { 
+            background: linear-gradient(rgba(10, 36, 99, 0.8), rgba(10, 36, 99, 0.8)), url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=2069&auto=format&fit=crop') no-repeat center center/cover; 
+            color: var(--secondary-color); 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            padding: 8rem 1rem; /* Padding important pour la hauteur */
+        }
+        #hero h1 { font-size: 3.5rem; color: var(--secondary-color); margin-bottom: 1rem; }
+        #hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem auto; }
+        #hero .cta-buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .trust-elements { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; opacity: 0.9; flex-wrap: wrap; }
+        
+        #services { background: var(--light-gray); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card { background: var(--secondary-color); padding: 2.5rem 2rem; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; }
+        .service-card .icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem; }
+        
+        #about .about-content { display: flex; align-items: center; gap: 4rem; }
+        .about-image { flex: 1; text-align: center; }
+        .about-image img { max-width: 100%; width: 350px; height: 350px; border-radius: 50%; object-fit: cover; border: 5px solid var(--accent-color); }
+        .about-text { flex: 1; }
+        .about-text ul { list-style: none; padding: 0; margin-top: 1rem; }
+        .about-text li { margin-bottom: 1rem; display: flex; align-items: center; }
+        .about-text li i { color: var(--primary-color); margin-right: 1rem; font-size: 1.2rem; }
+        
+        #stats { background-color: var(--primary-color); color: var(--secondary-color); padding: 4rem 0; text-align: center; }
+        #stats .stats-container { display: flex; justify-content: space-around; flex-wrap: wrap;}
+        .stat-item h3 { font-size: 3rem; color: var(--accent-color); margin: 0; }
+        
+        #reviews { background: var(--light-gray); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .review-card { background: var(--secondary-color); padding: 2rem; border-radius: 10px; border-left: 5px solid var(--accent-color); }
+        .review-card .stars { color: #FFD700; margin-bottom: 1rem; }
+        .review-card p { font-style: italic; }
+        .review-card h4 { margin-top: 1rem; font-weight: 600; }
+        .reviews-cta { text-align: center; margin-top: 3rem; }
+        
+        #zone .zone-content { display: flex; gap: 3rem; align-items: center; }
+        .zone-text { flex: 1; }
+        .zone-map { flex: 1; height: 450px; }
+        .zone-map iframe { width: 100%; height: 100%; border: none; border-radius: 10px; }
+        
+        #faq { }
+        .faq-item { border-bottom: 1px solid #eee; margin-bottom: 1rem; padding-bottom: 1rem;}
+        .faq-question { font-weight: 600; }
+        .faq-answer { margin-top: 0.5rem; }
+        
+        #contact { background-color: var(--light-gray); }
+        .contact-form { max-width: 700px; margin: auto; background: var(--secondary-color); padding: 3rem; border-radius: 10px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px; font-family: 'Poppins', sans-serif; font-size: 1rem; }
+        .form-group textarea { resize: vertical; }
+        
+        .seo-text-block { background-color: var(--secondary-color); padding-top: 3rem; }
+        .seo-text-block p { font-size: 0.9rem; color: #555; }
+        
+        footer { background: var(--primary-color); color: var(--secondary-color); text-align: center; padding: 2rem 0; }
+        footer p { opacity: 0.8; margin: 0.5rem 0;}
+        
+        @media(max-width: 768px) { 
+            h1 { font-size: 2.8rem !important; } 
+            h2 { font-size: 2rem; }
+            .container { padding: 0 1rem; }
+            #hero p { font-size: 1.1rem; }
+            #hero .cta-buttons { flex-direction: column; } 
+            .trust-elements { flex-direction: column; gap: 1rem; } 
+            #about .about-content, #zone .zone-content { flex-direction: column; } 
+            #stats .stats-container { flex-direction: column; gap: 2rem; } 
+        }
+        @media(max-width: 480px) {
+            #hero h1 { font-size: 2.2rem !important; }
+            #hero p { font-size: 1rem; }
+            .btn { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>ÉnergiSmart : Votre Artisan Électricien à Marseille</h1>
+            <p>Dépannage urgent, installation et mise en conformité électrique à Marseille et ses alentours.</p>
+            <div class="cta-buttons">
+                <a href="tel:+33623820106" target="_blank" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Urgence ? 06 23 82 01 06</a>
+                <a href="#contact" target="_blank" class="btn btn-secondary">Obtenir un Devis Gratuit</a>
+            </div>
+            <div class="trust-elements">
+                <span><i class="fa-solid fa-clock"></i> Intervention Rapide 7j/7</span>
+                <span><i class="fa-solid fa-map-marker-alt"></i> Artisan Local Marseillais</span>
+                <span><i class="fa-solid fa-shield-halved"></i> Garantie Décennale</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Toutes les solutions pour votre électricité</h2>
+            <div class="services-grid">
+                <div class="service-card"><div class="icon"><i class="fa-solid fa-bolt-lightning"></i></div><h3>Dépannage Électrique</h3><p>Panne de courant, court-circuit, disjoncteur qui saute, problème de tableau électrique. Recherche de panne et réparation rapide.</p></div>
+                <div class="service-card"><div class="icon"><i class="fa-solid fa-house-chimney-window"></i></div><h3>Installation & Rénovation</h3><p>Installation électrique complète pour le neuf et la rénovation. Câblage, pose de prises, interrupteurs et luminaires.</p></div>
+                <div class="service-card"><div class="icon"><i class="fa-solid fa-check-double"></i></div><h3>Mise aux Normes</h3><p>Diagnostic et mise en conformité (norme NF C 15-100) pour une sécurité totale de votre logement.</p></div>
+                <div class="service-card"><div class="icon"><i class="fa-solid fa-car-battery"></i></div><h3>Bornes de Recharge (IRVE)</h3><p>Installation de solutions de recharge pour véhicules électriques. Qualification IRVE pour un service de qualité.</p></div>
+                <div class="service-card"><div class="icon"><i class="fa-solid fa-lightbulb"></i></div><h3>Éclairage LED</h3><p>Conseil et installation pour un éclairage design et économique. Spots, rubans LED, éclairage intérieur et extérieur.</p></div>
+                <div class="service-card"><div class="icon"><i class="fa-solid fa-robot"></i></div><h3>Domotique</h3><p>Rendez votre maison plus intelligente : gestion connectée de l'éclairage, des volets roulants, du chauffage...</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>ÉnergiSmart, l'assurance d'un travail bien fait</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://drive.google.com/uc?export=view&id=14WQtOzNylWaHrPCvfueMmyHGZC5mqBJV" alt="Artisan électricien ÉnergiSmart à Marseille">
+                </div>
+                <div class="about-text">
+                    <h3>Votre expert de proximité à Marseille.</h3>
+                    <p>En tant qu'artisan passionné, mon objectif est de vous apporter des solutions électriques sûres, modernes et adaptées à votre budget. Chaque intervention est réalisée avec rigueur et professionnalisme.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <strong>Devis 100% Gratuit et Transparent</strong></li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Sécurité Garantie</strong></li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Conseils Personnalisés</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item"><h3>10</h3><p>Années d'expérience</p></div>
+                <div class="stat-item"><h3>250</h3><p>Chantiers Réalisés</p></div>
+                <div class="stat-item"><h3>100%</h3><p>de Clients Satisfaits</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <div class="container">
+            <h2>Nos clients marseillais nous font confiance</h2>
+            <div class="reviews-grid">
+                <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Intervention très rapide pour une panne de courant. Artisan très professionnel et sympathique. Je recommande vivement !"</p><h4>- Sophie D. (Marseille 13008)</h4></div>
+                <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Excellent travail pour la rénovation électrique de notre appartement. Le chantier était propre et les conseils précieux."</p><h4>- Marc P. (Marseille 13009)</h4></div>
+                <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Installation d'une borne de recharge pour ma voiture. Devis clair et travail impeccable. Artisan de confiance."</p><h4>- Julien L. (Allauch)</h4></div>
+            </div>
+            <div class="reviews-cta">
+                <a href="https://g.page/r/CYg5v8xvyP5pEBM/review" target="_blank" class="btn btn-primary">Lire tous nos avis sur Google</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="zone">
+        <div class="container">
+             <h2>Nous intervenons à Marseille et ses alentours</h2>
+            <div class="zone-content">
+                <div class="zone-text">
+                    <p>Basé à Marseille, ÉnergiSmart se déplace rapidement dans tous les arrondissements et les communes voisines.</p><br>
+                    <p><strong>Arrondissements :</strong> 13001, 13002, 13003, 13004, 13005, 13006, 13007, 13008, 13009, 13010, 13011, 13012, 13013, 13014, 13015, 13016.</p>
+                    <p><strong>Alentours :</strong> Aubagne, Allauch, Plan-de-Cuques, Cassis, La Ciotat...</p>
+                </div>
+                <div class="zone-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2904.053743905139!2d5.4523738!3d43.2923234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12c9c771a3912971%3A0x1533c84a821c97a4!2zTcOpbmFyZCBjb25zZWls!5e0!3m2!1sfr!2sfr!4v1729125515035!5m2!1sfr!2sfr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <h2>Vos questions, nos réponses d'expert</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Quels sont les tarifs pour un dépannage électrique à Marseille ?</div>
+                    <div class="faq-answer">
+                        <p>Chaque panne est unique. C'est pourquoi ÉnergiSmart vous propose un devis 100% gratuit et transparent avant toute intervention. Nos tarifs sont justes et sans surprise.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">En combien de temps pouvez-vous intervenir pour une urgence ?</div>
+                     <div class="faq-answer">
+                        <p>En tant qu'artisan local, notre proximité est notre force. Nous nous efforçons d'intervenir dans les plus brefs délais, souvent en moins d'une heure pour les urgences à Marseille.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Pourquoi la mise aux normes NF C 15-100 est-elle importante ?</div>
+                     <div class="faq-answer">
+                        <p>Elle garantit la sécurité de votre installation, de vos biens et des occupants. Elle prévient les risques d'incendie et d'électrocution et est souvent exigée par les assurances.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-form">
+                <h2>Un projet ? Une question ? Contactez-moi</h2>
+                <form action="#" method="POST">
+                    <div class="form-group"><input type="text" name="name" placeholder="Votre Nom" required></div>
+                    <div class="form-group"><input type="tel" name="phone" placeholder="Votre Téléphone" required></div>
+                    <div class="form-group"><textarea name="message" rows="5" placeholder="Votre message ou votre demande" required></textarea></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <div class="seo-text-block">
+        <div class="container">
+             <h3>ÉnergiSmart : Votre partenaire électricité à Marseille et en Provence</h3>
+            <p>Pour tous vos besoins en électricité, faites confiance à ÉnergiSmart, votre artisan électricien qualifié à Marseille. Nous assurons le dépannage électrique urgent dans tous les arrondissements (du 13001 au 13016), la recherche de panne, la réparation de tableau électrique et la remise en service de votre installation. Au-delà de l'urgence, notre expertise couvre l'installation électrique complète pour vos projets de construction ou de rénovation, la mise en sécurité et la mise aux normes NF C 15-100 de votre logement ou local professionnel. Contactez-nous pour un devis gratuit et bénéficiez d'un service rapide, fiable et professionnel.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>ÉnergiSmart - Artisan Électricien à Marseille</strong></p>
+            <p>06 23 82 01 06 | contact@energismart.fr</p>
+            <p>© 2025 ÉnergiSmart - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
